@@ -17,34 +17,47 @@ const jobTable = new DataTable('#job-table', {
                 {
 					extend: 'collection',
 					text: 'Filter',
-                    className: 'dropdownbtn',
+                    autoClose: true,
 					buttons: [ 
                         {
-                        extend: 'spacer',
-				        },
-                        {
                             text: 'Carpentry',
-                            className: 'filterbtn' ,
                             action: function() {
                                jobTable.column(2).search('Carpentry').draw(); 
                             }
                         },
-                        {
-                        extend: 'spacer',
-				        },
+
                         {
                             text: 'Welding',
                             action: function() {
                                jobTable.column(2).search('Welding').draw(); 
                             }
                         },
-                        {
-                        extend: 'spacer',
-				        },
+
                         {
                             text: 'Manufacturing',
                             action: function() {
                                jobTable.column(2).search('Manufacturing').draw(); 
+                            }
+                        },
+
+                        {
+                            text: 'Automotive',
+                            action: function() {
+                               jobTable.column(2).search('Automotive').draw(); 
+                            }
+                        },
+
+                        {
+                            text: 'Mechatronics',
+                            action: function() {
+                               jobTable.column(2).search('Mechatronics').draw(); 
+                            }
+                        },
+
+                        {
+                            text: 'All Trades',
+                            action: function() {
+                               jobTable.column(2).search('').draw(); 
                             }
                         }
                         
