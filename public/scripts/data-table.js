@@ -1,15 +1,21 @@
 const jobTable = new DataTable('#job-table', {
-            responsive: true,
-            columns: [
-                {name: 'apply'},
-                {name: 'job_title'},
-                {name: 'trade_area'},
-                {name: 'company_name'},
-                {name: 'job_location'},
-                {name: 'position_type'},
-                {name: 'position_status'},
-                {name: 'end_date'}
-            ],
+                // Mobile view allows user to tap any part of the row to show hidden columns.
+                responsive: {
+                    details: {
+                        type: 'column',
+                        target: 'tr'
+                    }
+                },
+                columns: [
+                    {name: 'apply'},
+                    {name: 'job_title'},
+                    {name: 'trade_area'},
+                    {name: 'company_name'},
+                    {name: 'job_location'},
+                    {name: 'position_type'},
+                    {name: 'position_status'},
+                    {name: 'end_date'}
+                ],
             order: [],
 
             // Filter buttons
