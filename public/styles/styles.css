@@ -177,7 +177,7 @@ span.dtr-title {
 
 /* Error spans */
 
-.error-msg {
+.error-msg, .login-error {
     display: none;
     color: red;
     font-weight: 600;
