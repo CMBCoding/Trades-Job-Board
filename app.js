@@ -84,11 +84,6 @@ app.get('/add-post', requireLogin, (req, res) => {
     res.render('add-post', {title: 'Add Jobs - Green River College'});
 });
 
-// Creates a route to confirm page.
-app.get('/confirm', (req, res) => {
-    res.render('confirm', {title: 'Add Jobs - Confirmation - Green River College'});
-});
-
 // Creates a route to home page and send it sorted data from the database.
 app.get('/', async(req, res) => {
   try {
@@ -136,8 +131,6 @@ app.post('/confirm', async(req, res) => {
     //Add an id to each post
     post.id = result.insertId;
     console.log(`Post added with the ID of ${post.id}`);
-
-    res.render('confirm', {post, title: 'Add Jobs - Confirmation - Green River College'});
 
   } catch (err) {
     console.error('Error is saving the posting:', err);
