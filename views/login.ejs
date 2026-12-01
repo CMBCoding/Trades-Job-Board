@@ -5,21 +5,26 @@
 <body>
     <%-include('partials/header.ejs') %>
     <main id="main">
-        <h1>Admin Login</h1>
+        <h1 id="admin-login-header">Admin Login</h1>
 
         <!-- Only show the error message if there is an error -->
         <% if(error) {%>
             <p class="login-error"><%= error %></p>
             <% } %>
-        <form action="/login" method="post">
+        <form action="/login" method="post" id="admin-login">
+
+            <div class="input-group">
                 <label for="username">Username</label>
                 <input type="text" id="username" name="username" required>
+            </div>
 
+            <div class="input-group">
                 <label for="password">Password</label>
                 <input type="password" id="password" name="password" required>
+            </div>
 
-                <button type="submit">Log In</button>
-            </form>
+            <button type="submit" id="form-button">Log In</button>
+        </form>
     </main>
 </body>
 </html>

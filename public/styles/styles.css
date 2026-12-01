@@ -41,12 +41,22 @@
     color: #000000;
 }
 
+#admin-login-header {
+    text-align: center;
+}
+
+/* Input fields */
+input[type='text'], input[type='password'], input[type='date'], input[type='url'], select {
+    padding: 0.7rem 0;
+    font-size: 0.9rem;
+}
+
 #job-post-form, .box {
     padding: 0.75em;
     margin: .2em auto;
 }
 
-#job-post-form > fieldset > .input-group{
+#job-post-form > fieldset > .input-group, #admin-login > .input-group {
     display: flex;
     flex-direction: column;
     margin: 0.5rem 0.5rem;
@@ -62,7 +72,7 @@
     box-shadow: var(--forestgreen) 3px 3px;
 }
 
-.form-fieldset label {
+.form-fieldset label, label {
     font-weight: 600;
     margin: 0.5rem auto 0.5rem 0;
     color: black
@@ -173,12 +183,6 @@ span.dtr-title {
 .icon {
     width: 1.25rem;
     margin: 0.25rem;
-}
-
-/* Input fields */
-input[type='text'], input[type='password'], input[type='date'], input[type='url'], select {
-    padding: 0.7rem 0;
-    font-size: 0.9rem;
 }
 
 /* Error spans */
