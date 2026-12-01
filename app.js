@@ -44,7 +44,7 @@ function requireLogin(req, res, next) {
     if (req.session.loggedIn) {
         next();
     } else {
-        res.redirect('/login');
+        res.redirect('/login', {error: null, title: 'Admin Login - Trades Internships & Jobs Board - Green River College'});
     }
 }
 
@@ -53,7 +53,7 @@ const postings = [];
 
 //Get the login page
 app.get('/login', (req, res) => {
-  res.render('login', {error: null})
+  res.render('login',  {error: null, title: 'Admin Login - Trades Internships & Jobs Board - Green River College'})
 });
 
 app.post('/login', (req, res) => {
@@ -81,7 +81,12 @@ app.get('/logout', (req, res) => {
 
 // Creates route to add-post page.
 app.get('/add-post', requireLogin, (req, res) => {
-    res.render('add-post', {title: 'Add Jobs - Green River College'});
+    res.render('add-post', {title: 'Add Jobs - Trades Internships & Jobs Board - Green River College'});
+});
+
+// Creates a route to confirm page. Will redirect to login 
+app.get('/confirm', (req, res) => {
+    res.render('login', {error: null, title: 'Admin Login - Trades Internships & Jobs Board - Green River College'});
 });
 
 // Creates a route to home page and send it sorted data from the database.
