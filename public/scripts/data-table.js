@@ -16,7 +16,8 @@ const jobTable = new DataTable('#job-table', {
                     {name: 'position_status'},
                     {name: 'end_date'}
                 ],
-            order: [],
+                // Table does not change the order that the data is sent in.
+                order: [],
 
             // Filter buttons
             buttons: [
