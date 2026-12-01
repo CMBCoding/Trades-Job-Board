@@ -51,13 +51,7 @@ function requireLogin(req, res, next) {
 //Array to hold and parse the data from the form.
 const postings = [];
 
-// TEMPORARY: session test route (remove in Part 4)
-// app.get('/session-test', (req, res) => {
-//     req.session.views = (req.session.views || 0) + 1;
-//     res.send(`Visits: ${req.session.views}<br>
-//         Logged in: ${req.session.loggedIn === true}`);
-// });
-
+//Get the login page
 app.get('/login', (req, res) => {
   res.render('login', {error: null})
 });
@@ -81,7 +75,7 @@ app.post('/login', (req, res) => {
 //destroys session.
 app.get('/logout', (req, res) => {
     req.session.destroy(() => {
-        res.redirect('/jobs');
+        res.redirect('/');
     });
 });
 
