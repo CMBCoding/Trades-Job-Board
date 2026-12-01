@@ -304,6 +304,11 @@ td:first-child, th:first-child {
      border-left: none;
 }
 
+input[type='text'], input[type='password'], input[type='date'], input[type='url'], select {
+    padding: 0.7rem 0;
+    font-size: 0.9rem;
+}
+
 /* Base button-link styles */
 .btn-link {
   /* Layout & Box Model */
