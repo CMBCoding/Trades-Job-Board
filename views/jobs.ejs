@@ -13,7 +13,7 @@
         <!-- Data Table containing job/intern information. -->
         <table id="job-table" class="display">
             <thead>
-                <tr>
+                <tr class="table-header">
                     <!-- Apply now is no longer sortable by clicking the table header of it. -->
                     <th data-orderable="false">Apply Now</th>    
                     <th>Job Title</th>
@@ -27,7 +27,7 @@
             </thead>
             <tbody>
                 <% postings.forEach(post => { %> 
-                    <tr>
+                    <tr class="table-row">
                         <td><a href="<%= post.JobUrl %>" target="_blank" class="btn-link">Apply</a></td>
                         <td><%= post.JobTitle %></td>
                         <td><%= post.TradeArea %></td>

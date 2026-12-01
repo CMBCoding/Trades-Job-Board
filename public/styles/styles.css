@@ -138,6 +138,10 @@ span.dtr-title {
     list-style-type: none;
 }
 
+#job-table .table-row:hover {
+    background-color: #e8e7e7;
+}
+
 /* Footer */
 
 .footer-container {
