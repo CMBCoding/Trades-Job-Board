@@ -15,9 +15,12 @@ const jobTable = new DataTable('#job-table', {
             // Filter buttons
             buttons: [
                 {
+                    // Dropdown menu button
 					extend: 'collection',
 					text: 'Filter',
                     autoClose: true,
+                    // Buttons contained in dropdown
+                    // These buttons search for the trade type and only shows table data that contains that type.
 					buttons: [ 
                         {
                             text: 'Carpentry',
@@ -66,7 +69,7 @@ const jobTable = new DataTable('#job-table', {
 				},
                 'excel',               
             ],
-            
+            // The layout for the filter and excel button.
             layout: {
                 topStart: 'buttons',
             }
