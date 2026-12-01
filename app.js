@@ -81,7 +81,7 @@ app.post('/login', (req, res) => {
 //destroys session.
 app.get('/logout', (req, res) => {
     req.session.destroy(() => {
-        res.redirect('/jobs');
+        res.redirect('/');
     });
 });
 
