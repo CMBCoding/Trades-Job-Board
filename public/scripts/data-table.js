@@ -74,7 +74,23 @@ const jobTable = new DataTable('#job-table', {
 
                     ]
 				},
-                'excel',               
+                {
+                    extend: 'excelHtml5',
+                    exportOptions: {
+                        stripHtml: false,
+                        format: {
+                        body: function (data, row, column) {
+                            // Match <a> tag and href
+                            const hrefMatch = data.match(/href=['"]([^'\"]*)['"]/);
+                            const textMatch = data.match(/<a[^>]*>([^<]*)<\/a>/);
+                            if (hrefMatch && textMatch) {
+                                return `"${hrefMatch[1]}", "${textMatch[1]}"`;
+                            }
+                            return data;
+                        }
+                        }
+                    }
+                },               
             ],
             // The layout for the filter and excel button.
             layout: {
