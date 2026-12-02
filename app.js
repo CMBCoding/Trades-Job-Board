@@ -42,24 +42,26 @@ app.use(session({
 // function middleware that checks if user is logged in.
 function requireLogin(req, res, next) {
     if (req.session.loggedIn) {
-        next();
+      next();
     } else {
-        res.redirect('/login');
+      res.redirect('/login', {error: null, title: 'Admin Login - Trades Internships & Jobs Board - Green River College'});
     }
-}
+};
+
+//Pass the session status to rest of the app.
+app.use((req, res, next) => {
+  //If the user is logged in, pass that status to locals so the rest of the site can read it.
+  res.locals.loggedIn = Boolean(req.session.loggedIn);
+  next();
+});
+
 
 //Array to hold and parse the data from the form.
 const postings = [];
 
-// TEMPORARY: session test route (remove in Part 4)
-// app.get('/session-test', (req, res) => {
-//     req.session.views = (req.session.views || 0) + 1;
-//     res.send(`Visits: ${req.session.views}<br>
-//         Logged in: ${req.session.loggedIn === true}`);
-// });
-
+//Get the login page
 app.get('/login', (req, res) => {
-  res.render('login', {error: null})
+  res.render('login',  {error: null, admin: null, title: 'Admin Login - Trades Internships & Jobs Board - Green River College'})
 });
 
 app.post('/login', (req, res) => {
@@ -81,18 +83,18 @@ app.post('/login', (req, res) => {
 //destroys session.
 app.get('/logout', (req, res) => {
     req.session.destroy(() => {
-        res.redirect('/jobs');
+        res.redirect('/');
     });
 });
 
 // Creates route to add-post page.
 app.get('/add-post', requireLogin, (req, res) => {
-    res.render('add-post', {title: 'Add Jobs - Green River College'});
+    res.render('add-post', {title: 'Add Jobs - Trades Internships & Jobs Board - Green River College'});
 });
 
-// Creates a route to confirm page.
+// Creates a route to confirm page. Will redirect to login if not login.
 app.get('/confirm', (req, res) => {
-    res.render('confirm', {title: 'Add Jobs - Confirmation - Green River College'});
+    res.render('login', {error: null, title: 'Admin Login - Trades Internships & Jobs Board - Green River College'});
 });
 
 // Creates a route to home page and send it sorted data from the database.
@@ -142,8 +144,6 @@ app.post('/confirm', async(req, res) => {
     //Add an id to each post
     post.id = result.insertId;
     console.log(`Post added with the ID of ${post.id}`);
-
-    res.render('confirm', {post, title: 'Add Jobs - Confirmation - Green River College'});
 
   } catch (err) {
     console.error('Error is saving the posting:', err);

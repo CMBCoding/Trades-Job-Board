@@ -41,12 +41,22 @@
     color: #000000;
 }
 
+#admin-login-header {
+    text-align: center;
+}
+
+/* Input fields */
+input[type='text'], input[type='password'], input[type='date'], input[type='url'], select {
+    padding: 0.7rem 0;
+    font-size: 0.9rem;
+}
+
 #job-post-form, .box {
     padding: 0.75em;
     margin: .2em auto;
 }
 
-#job-post-form > fieldset > .input-group{
+#job-post-form > fieldset > .input-group, #admin-login > .input-group {
     display: flex;
     flex-direction: column;
     margin: 0.5rem 0.5rem;
@@ -62,7 +72,7 @@
     box-shadow: var(--forestgreen) 3px 3px;
 }
 
-.form-fieldset label {
+.form-fieldset label, label {
     font-weight: 600;
     margin: 0.5rem auto 0.5rem 0;
     color: black
@@ -128,6 +138,10 @@ span.dtr-title {
     list-style-type: none;
 }
 
+#job-table .table-row:hover {
+    background-color: #e8e7e7;
+}
+
 /* Footer */
 
 .footer-container {
@@ -176,7 +190,6 @@ span.dtr-title {
 }
 
 /* Error spans */
-
 .error-msg {
     display: none;
     color: red;
@@ -188,6 +201,17 @@ span.dtr-title {
     border-radius: 0.375rem;
     padding: 0.5rem;
 }
+
+ .login-error {
+    color: darkred;
+    font-weight: 600;
+    font-style: italic;
+    margin: 0.5rem auto 0.5rem 0;
+    border: none;
+    width: 19.063rem;
+    border-radius: 0.375rem;
+    padding: 0.5rem;
+ }
 
 #position-status-field > .error-msg,
 #position-dates-field > .error-msg {
@@ -269,6 +293,10 @@ span.dtr-title {
     a:hover {
         background: rgb(209, 207, 207);
     }
+    
+    /* #add-post-link, #logout-link {
+        display: none;
+    } */
 }
 
 #main-content {
