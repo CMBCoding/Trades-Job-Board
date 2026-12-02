@@ -42,18 +42,26 @@ app.use(session({
 // function middleware that checks if user is logged in.
 function requireLogin(req, res, next) {
     if (req.session.loggedIn) {
-        next();
+      next();
     } else {
-        res.redirect('/login', {error: null, title: 'Admin Login - Trades Internships & Jobs Board - Green River College'});
+      res.redirect('/login', {error: null, title: 'Admin Login - Trades Internships & Jobs Board - Green River College'});
     }
-}
+};
+
+//Pass the session status to rest of the app.
+app.use((req, res, next) => {
+  //If the user is logged in, pass that status to locals so the rest of the site can read it.
+  res.locals.loggedIn = Boolean(req.session.loggedIn);
+  next();
+});
+
 
 //Array to hold and parse the data from the form.
 const postings = [];
 
 //Get the login page
 app.get('/login', (req, res) => {
-  res.render('login',  {error: null, title: 'Admin Login - Trades Internships & Jobs Board - Green River College'})
+  res.render('login',  {error: null, admin: null, title: 'Admin Login - Trades Internships & Jobs Board - Green River College'})
 });
 
 app.post('/login', (req, res) => {
@@ -84,7 +92,7 @@ app.get('/add-post', requireLogin, (req, res) => {
     res.render('add-post', {title: 'Add Jobs - Trades Internships & Jobs Board - Green River College'});
 });
 
-// Creates a route to confirm page. Will redirect to login 
+// Creates a route to confirm page. Will redirect to login if not login.
 app.get('/confirm', (req, res) => {
     res.render('login', {error: null, title: 'Admin Login - Trades Internships & Jobs Board - Green River College'});
 });

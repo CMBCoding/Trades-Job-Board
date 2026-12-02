@@ -293,6 +293,10 @@ span.dtr-title {
     a:hover {
         background: rgb(209, 207, 207);
     }
+    
+    /* #add-post-link, #logout-link {
+        display: none;
+    } */
 }
 
 #main-content {
