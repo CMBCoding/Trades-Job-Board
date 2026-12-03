@@ -113,7 +113,8 @@ input[type='text'], input[type='password'], input[type='date'], input[type='url'
 }
 
 #form-button:hover, #form-button:active,
-#jobs-button:hover,  #jobs-button:active {
+#jobs-button:hover,  #jobs-button:active,
+.datatable-btn:hover {
     color: var(--forestgreen);
     border: 2px solid var(--forestgreen);
     box-shadow: #ffffff 0px 3px;
