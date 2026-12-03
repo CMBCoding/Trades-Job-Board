@@ -42,6 +42,8 @@ app.use(session({
 // function middleware that checks if user is logged in.
 function requireLogin(req, res, next) {
     if (req.session.loggedIn) {
+      //Tell the browser not to cache the route to anything that requires a login (i.e. this function as a parameter)
+      res.set('Cache-Control', 'no-store'); 
       next();
     } else {
       res.redirect('/login');
