@@ -10,16 +10,14 @@
     --forestgreen: #228b22;
 }
 
-/* Gooogle Fonts - Wallpoet */
-.wallpoet {
-  font-family: "Wallpoet", sans-serif;
-  font-weight: 600;
-  font-style: normal;
-}
-
 /* Main and Form */
 #intro {
     text-align: center;
+}
+
+#intro p {
+    font-weight: 600;
+    text-wrap: wrap;
 }
 
 #page-heading {
@@ -35,9 +33,11 @@
     padding: 0.5rem;
     display: flex;
     flex-direction: column;
-    border: solid 2px var(--light-green);
+    border: solid 2px var(--forestgreen);
     border-radius: 0.75rem;
-    box-shadow: var(--forestgreen) 4px 4px;
+    border-left: 2px solid var(--forestgreen);
+    border-top: 2px solid var(--forestgreen);
+    box-shadow: var(--forestgreen) 3px 3px;
     color: #000000;
 }
 
@@ -65,11 +65,13 @@ input[type='text'], input[type='password'], input[type='date'], input[type='url'
 .form-fieldset, .box {
     border: 2px solid #ffffff;
     margin: 2rem 0;
-    border-radius: 0.75rem;
+    border-radius: 0.25rem;
 }
 
 .form-fieldset {
     box-shadow: var(--forestgreen) 3px 3px;
+    border-left: 2px solid var(--forestgreen);
+    border-top: 2px solid var(--forestgreen);
 }
 
 .form-fieldset label, label {
@@ -80,13 +82,13 @@ input[type='text'], input[type='password'], input[type='date'], input[type='url'
 
 .form-legend {
     color: #ffffff;
-    border-radius: 0.25rem;
-    border: 2px solid #ffffff;
+    border-radius: 0.15rem;
+    border: 2px solid var(--forestgreen);
     font-weight: 600;
     padding: 0.25rem 0.5rem;
     width: 60%;
+    margin-left: 0.5rem;
     cursor: pointer;
-    margin-left: 1rem;
     background-color: var(--forestgreen);
 }
 
