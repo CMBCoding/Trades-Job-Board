@@ -45,12 +45,6 @@
     text-align: center;
 }
 
-/* Input fields */
-input[type='text'], input[type='password'], input[type='date'], input[type='url'], select {
-    padding: 0.7rem 0;
-    font-size: 1rem;
-}
-
 #job-post-form, .box {
     padding: 0.75em;
     margin: .2em auto;
@@ -90,6 +84,12 @@ input[type='text'], input[type='password'], input[type='date'], input[type='url'
     margin-left: 0.5rem;
     cursor: pointer;
     background-color: var(--forestgreen);
+}
+
+/* Input fields */
+input[type='text'], input[type='password'], input[type='date'], input[type='url'], select {
+    padding: 0.7rem 0;
+    font-size: 1rem;
 }
 
 #form-button, #jobs-button {
