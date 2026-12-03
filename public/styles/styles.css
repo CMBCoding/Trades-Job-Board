@@ -45,12 +45,6 @@
     text-align: center;
 }
 
-/* Input fields */
-input[type='text'], input[type='password'], input[type='date'], input[type='url'], select {
-    padding: 0.7rem 0;
-    font-size: 1rem;
-}
-
 #job-post-form, .box {
     padding: 0.75em;
     margin: .2em auto;
@@ -90,6 +84,12 @@ input[type='text'], input[type='password'], input[type='date'], input[type='url'
     margin-left: 0.5rem;
     cursor: pointer;
     background-color: var(--forestgreen);
+}
+
+/* Input fields */
+input[type='text'], input[type='password'], input[type='date'], input[type='url'], select {
+    padding: 0.7rem 0;
+    font-size: 1rem;
 }
 
 #form-button, #jobs-button {
@@ -206,28 +206,21 @@ span.dtr-title {
 }
 
 /* Error spans */
-.error-msg {
+.error-msg, .login-error {
     display: none;
-    color: red;
+    color: #8b0000;
     font-weight: 600;
     font-style: italic;
-    margin: 0.5rem auto 0.5rem 0;
+    margin: 0.5rem 0;
     border: none;
-    width: 19.063rem;
+    width: 100%;
     border-radius: 0.375rem;
-    padding: 0.5rem;
+    padding: 0.5rem 0 0.5rem 0;
 }
 
- .login-error {
-    color: darkred;
-    font-weight: 600;
-    font-style: italic;
-    margin: 0.5rem auto 0.5rem 0;
-    border: none;
-    width: 19.063rem;
-    border-radius: 0.375rem;
-    padding: 0.5rem;
- }
+#positionTypeField #error-msg-type {
+    margin-left: 0.5rem;
+}
 
 #position-status-field > .error-msg,
 #position-dates-field > .error-msg {
@@ -484,6 +477,11 @@ td:first-child, th:first-child {
             width: 29.625rem;
         }
     }
+
+    .error-msg, .login-error {
+        width: 19.063rem;
+    }
+
     .footer-list {
             flex-direction: row;
             flex-wrap: nowrap;

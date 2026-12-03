@@ -141,6 +141,8 @@ app.post('/confirm', async(req, res) => {
     post.id = result.insertId;
     console.log(`Post added with the ID of ${post.id}`);
 
+    res.render('confirm', {error: null, post, title: 'Confirmation  - Trades Internships & Jobs Board - Green River College'})
+
   } catch (err) {
     console.error('Error is saving the posting:', err);
     res.status(500).send(`Sorry, there was an error in the processing of the post: ${err.message}`);
