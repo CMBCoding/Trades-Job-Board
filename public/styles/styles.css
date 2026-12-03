@@ -206,16 +206,24 @@ span.dtr-title {
 }
 
 /* Error spans */
-.error-msg, .login-error {
+.error-msg {
     display: none;
+}
+
+.error-msg, .login-error {
     color: #8b0000;
     font-weight: 600;
-    font-style: italic;
-    margin: 0.5rem 0;
-    border: none;
+    font-style: italic;    
     width: 100%;
     border-radius: 0.375rem;
-    padding: 0.5rem 0 0.5rem 0;
+    padding: 0.5rem 0 0.5rem 0;  
+    border: none;
+    margin: 0.5rem 0;
+}
+
+.login-error {
+
+    margin: 0.5rem 0;
 }
 
 #positionTypeField #error-msg-type {
@@ -227,7 +235,6 @@ span.dtr-title {
     margin-left: 0.55rem;
     width: 95%;
 }
-
 
 /* Styling for job page */
 #job-body {
@@ -303,9 +310,6 @@ span.dtr-title {
         background: rgb(209, 207, 207);
     }
     
-    /* #add-post-link, #logout-link {
-        display: none;
-    } */
 }
 
 #main-content {
