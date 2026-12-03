@@ -356,11 +356,6 @@ td:first-child, th:first-child {
      border-left: none;
 }
 
-
-.dt-column-header .dt-column-order {
-    color: white;
-}
-
 /* Base button-link styles */
 .btn-link {
   /* Layout & Box Model */
