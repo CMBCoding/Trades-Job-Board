@@ -8,6 +8,8 @@
     --green: #008000;
     --light-green: #a0d4a0;
     --forestgreen: #228b22;
+    --hover-green: #135e11;
+  --transition-color:background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 /* Main and Form */
@@ -145,7 +147,7 @@ span.dtr-title {
     background-color: #e8e7e7;
 }
 
-#job-table_wrapper .datatable-btn {
+ #job-table_wrapper .datatable-btn {
     background-color: var(--forestgreen);
     border: none;
     border-radius: 0.2rem;
@@ -158,7 +160,7 @@ span.dtr-title {
     color: #ffffff;
 }
 
-/* Footer */
+/* Footer Styling */
 
 .footer-container {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -297,15 +299,12 @@ span.dtr-title {
         text-align: center;
         margin: 0.5rem;
         color: var(--forestgreen);
+        transition: var(--transition-color);
     }
 
     a:hover {
         background: rgb(209, 207, 207);
     }
-    
-    /* #add-post-link, #logout-link {
-        display: none;
-    } */
 }
 
 #main-content {
@@ -322,10 +321,22 @@ thead {
     color: white;
 }
 
+.table-header .column-header:hover{
+    transition: var(--transition-color);
+}
+
+.table-header .column-header:hover{
+    background-color: var(--hover-green);
+}
+
 table {
     border-collapse:separate;
     border:solid black 1px;
     border-radius:6px;
+}
+
+th {
+    border-top: none;
 }
 
 td, th {
@@ -333,12 +344,13 @@ td, th {
     border-top:solid black 1px;
 }
 
-th {
-    border-top: none;
-}
-
 td:first-child, th:first-child {
      border-left: none;
+}
+
+
+.dt-column-header .dt-column-order {
+    color: white;
 }
 
 /* Base button-link styles */
@@ -367,12 +379,12 @@ td:first-child, th:first-child {
   cursor: pointer;
   
   /* Smooth interaction transition */
-  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: var(--transition-color);
 }
  
 /* Hover state */
 .btn-link:hover {
-  background-color: #135e11;
+  background-color: var(--hover-green);
   color: #ffffff;
   text-decoration: none;
 }
