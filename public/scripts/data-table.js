@@ -1,4 +1,12 @@
 const jobTable = new DataTable('#job-table', {
+
+                language: {
+                    // Displays in the table when no data populates the table.
+		            emptyTable: 'No trade jobs/internships available at the moment.',
+                    // Displays this message when the filter returns null results.
+                    zeroRecords: 'No Trades fitting this category are available at the moment.'
+                    
+	            },
                 // Mobile view allows user to tap any part of the row to show hidden columns.
                 responsive: {
                     details: {
