@@ -33,6 +33,7 @@ const jobTable = new DataTable('#job-table', {
                     // Dropdown menu button
 					extend: 'collection',
 					text: 'Filter',
+                    className: 'datatable-btn',
                     autoClose: true,
                     // Buttons contained in dropdown
                     // These buttons search for the trade type and only shows table data that contains that type.
@@ -84,6 +85,7 @@ const jobTable = new DataTable('#job-table', {
 				},
                 {
                     extend: 'excelHtml5',
+                    className: 'datatable-btn',
                     exportOptions: {
                         stripHtml: false,
                         format: {
