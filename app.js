@@ -72,7 +72,7 @@ app.post('/login', (req, res) => {
             res.redirect('/add-post');
         } else {
             res.render('login', 
-                {error: 'Invalid username or password'});
+                {error: 'Invalid username or password', admin: null, title: 'Admin Login - Trades Internships & Jobs Board - Green River College'});
         }
 });
 
