@@ -279,6 +279,7 @@ span.dtr-title {
     }
 }
 
+/* Data Table Styles */
 #main-content {
     margin: 1rem auto;
     width: 99%;
@@ -299,6 +300,7 @@ span.dtr-title {
 #job-table .table-row:hover {
     background-color: #e8e7e7;
 }
+
 /* Specifies so styling for .datatable-btn actually applies */
 #job-table_wrapper .datatable-btn {
     background-color: var(--forestgreen);
@@ -311,6 +313,7 @@ span.dtr-title {
     text-align: center;
     margin: 0.5rem;
     color: #ffffff;
+    transition: var(--transition-color);
 }
 
 #job-table_wrapper .datatable-btn:hover {
