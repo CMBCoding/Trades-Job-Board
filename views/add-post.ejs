@@ -90,12 +90,13 @@
 
                 <!-- Post and Expiration date inputs -->
                 <fieldset class="form-fieldset" id="positionDatesField">
-                    <legend class="form-legend">End Date</legend>
+                    <legend class="form-legend">Apply-by Date</legend>
                     <div class="input-group">
-                        <label for="jobEndDate">End Date:</label>
+                        <label for="jobEndDate">Apply-by Date:</label>
                         <input type="date" name="jobEndDate" id="jobEndDate"></input>
+                        <span class="error-msg" id="error-msg-date">Please enter a valid apply-by date for the posting.</span>
                     </div>
-                    <span class="error-msg" id="error-msg-date">Please enter a valid start and end date for the posting.</span>
+
                 </fieldset>
 
                 <!-- Job url input -->
