@@ -25,6 +25,7 @@ document.getElementById("job-post-form").onsubmit = () => {
     let trade = document.getElementById("tradeArea").value;
     let jobLocation = document.getElementById("jobLocation").value.trim();
     let jobLink = document.getElementById("jobUrl").value.trim();
+    let jobDateEnd = document.getElementById("jobEndDate").value;
     //Grab the Job/Internship radio button inputs.
     let typeButtons = document.getElementsByName("positionType");
 
@@ -59,6 +60,14 @@ document.getElementById("job-post-form").onsubmit = () => {
         if (typeButtons[i].checked) {
             positionTypeSelected = true;
         }
+    }
+
+    //Validate the start dates of the job
+    //Set a value for today's date to check against the attempted end date.
+    const today = new Date().toLocaleDateString('en-CA');
+    if (jobDateEnd < today) {
+        isValid = false; //Invalidate the input
+        document.getElementById("error-msg-date").style.display = "block";
     }
 
     //If neither job status button is checked, invalidate the validation
