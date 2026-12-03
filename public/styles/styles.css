@@ -8,6 +8,8 @@
     --green: #008000;
     --light-green: #a0d4a0;
     --forestgreen: #228b22;
+    --hover-green: #135e11;
+  --transition-color:background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 /* Main and Form */
@@ -92,7 +94,7 @@ input[type='text'], input[type='password'], input[type='date'], input[type='url'
     font-size: 1rem;
 }
 
-#form-button, #jobs-button {
+#form-button {
     font-weight: 600;
     display: grid;
     justify-content: center;
@@ -108,13 +110,7 @@ input[type='text'], input[type='password'], input[type='date'], input[type='url'
     background-color: var(--forestgreen);
 }
 
-#jobs-button {
-    margin: 2rem auto 1rem;
-}
-
-#form-button:hover, #form-button:active,
-#jobs-button:hover,  #jobs-button:active,
-.datatable-btn:hover {
+#form-button:hover, #form-button:active {
     color: var(--forestgreen);
     border: 2px solid var(--forestgreen);
     box-shadow: #ffffff 0px 3px;
@@ -130,34 +126,6 @@ span.dtr-title {
     font-weight: 600;
     margin: 0.5rem;
 }
-
-#job-table > tbody > tr.child > td > ul {
-    display: flex;
-    flex-direction: column;
-}
-
-#job-table > tbody > tr.child > td > ul > li {
-    margin: 0.5rem;
-    list-style-type: none;
-}
-
-#job-table .table-row:hover {
-    background-color: #e8e7e7;
-}
-
-#job-table_wrapper .datatable-btn {
-    background-color: var(--forestgreen);
-    border: none;
-    border-radius: 0.2rem;
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 600;
-    padding: 0.75rem;
-    width: 6.875rem;
-    text-align: center;
-    margin: 0.5rem;
-    color: #ffffff;
-}
-
 /* Footer */
 
 .footer-container {
@@ -304,12 +272,12 @@ span.dtr-title {
         text-align: center;
         margin: 0.5rem;
         color: var(--forestgreen);
+        transition: var(--transition-color);
     }
 
     a:hover {
         background: rgb(209, 207, 207);
     }
-    
 }
 
 #main-content {
@@ -319,11 +287,52 @@ span.dtr-title {
     flex: 1;
 }
 
+#job-table > tbody > tr.child > td > ul {
+    display: flex;
+    flex-direction: column;
+}
+
+#job-table > tbody > tr.child > td > ul > li {
+    margin: 0.5rem;
+    list-style-type: none;
+}
+
+#job-table .table-row:hover {
+    background-color: #e8e7e7;
+}
+/* Specifies so styling for .datatable-btn actually applies */
+#job-table_wrapper .datatable-btn {
+    background-color: var(--forestgreen);
+    border: none;
+    border-radius: 0.2rem;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    padding: 0.75rem;
+    width: 6.875rem;
+    text-align: center;
+    margin: 0.5rem;
+    color: #ffffff;
+}
+
+#job-table_wrapper .datatable-btn:hover {
+  background-color: #135e11;
+  color: #ffffff;
+  text-decoration: none;
+}
+
 thead {
     background-color: var(--forestgreen);
     border: 0;
     border-radius: 2rem;
     color: white;
+}
+
+.table-header .column-header:hover{
+    transition: var(--transition-color);
+}
+
+.table-header .column-header:hover{
+    background-color: var(--hover-green);
 }
 
 table {
@@ -332,17 +341,22 @@ table {
     border-radius:6px;
 }
 
+th {
+    border-top: none;
+}
+
 td, th {
     border-left:solid black 1px;
     border-top:solid black 1px;
 }
 
-th {
-    border-top: none;
-}
-
 td:first-child, th:first-child {
      border-left: none;
+}
+
+
+.dt-column-header .dt-column-order {
+    color: white;
 }
 
 /* Base button-link styles */
@@ -371,12 +385,12 @@ td:first-child, th:first-child {
   cursor: pointer;
   
   /* Smooth interaction transition */
-  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: var(--transition-color);
 }
  
 /* Hover state */
 .btn-link:hover {
-  background-color: #135e11;
+  background-color: var(--hover-green);
   color: #ffffff;
   text-decoration: none;
 }
