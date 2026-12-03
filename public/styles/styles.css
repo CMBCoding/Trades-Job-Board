@@ -92,7 +92,7 @@ input[type='text'], input[type='password'], input[type='date'], input[type='url'
     font-size: 1rem;
 }
 
-#form-button, #jobs-button {
+#form-button {
     font-weight: 600;
     display: grid;
     justify-content: center;
@@ -108,13 +108,7 @@ input[type='text'], input[type='password'], input[type='date'], input[type='url'
     background-color: var(--forestgreen);
 }
 
-#jobs-button {
-    margin: 2rem auto 1rem;
-}
-
-#form-button:hover, #form-button:active,
-#jobs-button:hover,  #jobs-button:active,
-.datatable-btn:hover {
+#form-button:hover, #form-button:active {
     color: var(--forestgreen);
     border: 2px solid var(--forestgreen);
     box-shadow: #ffffff 0px 3px;
@@ -130,34 +124,6 @@ span.dtr-title {
     font-weight: 600;
     margin: 0.5rem;
 }
-
-#job-table > tbody > tr.child > td > ul {
-    display: flex;
-    flex-direction: column;
-}
-
-#job-table > tbody > tr.child > td > ul > li {
-    margin: 0.5rem;
-    list-style-type: none;
-}
-
-#job-table .table-row:hover {
-    background-color: #e8e7e7;
-}
-
-#job-table_wrapper .datatable-btn {
-    background-color: var(--forestgreen);
-    border: none;
-    border-radius: 0.2rem;
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 600;
-    padding: 0.75rem;
-    width: 6.875rem;
-    text-align: center;
-    margin: 0.5rem;
-    color: #ffffff;
-}
-
 /* Footer */
 
 .footer-container {
@@ -313,6 +279,39 @@ span.dtr-title {
     width: 99%;
     padding: 0.5rem;
     flex: 1;
+}
+
+#job-table > tbody > tr.child > td > ul {
+    display: flex;
+    flex-direction: column;
+}
+
+#job-table > tbody > tr.child > td > ul > li {
+    margin: 0.5rem;
+    list-style-type: none;
+}
+
+#job-table .table-row:hover {
+    background-color: #e8e7e7;
+}
+/* Specifies so styling for .datatable-btn actually applies */
+#job-table_wrapper .datatable-btn {
+    background-color: var(--forestgreen);
+    border: none;
+    border-radius: 0.2rem;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    padding: 0.75rem;
+    width: 6.875rem;
+    text-align: center;
+    margin: 0.5rem;
+    color: #ffffff;
+}
+
+#job-table_wrapper .datatable-btn:hover {
+  background-color: #135e11;
+  color: #ffffff;
+  text-decoration: none;
 }
 
 thead {
