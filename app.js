@@ -44,7 +44,7 @@ function requireLogin(req, res, next) {
     if (req.session.loggedIn) {
       next();
     } else {
-      res.redirect('/login', {error: null, title: 'Admin Login - Trades Internships & Jobs Board - Green River College'});
+      res.redirect('/login');
     }
 };
 
@@ -54,10 +54,6 @@ app.use((req, res, next) => {
   res.locals.loggedIn = Boolean(req.session.loggedIn);
   next();
 });
-
-
-//Array to hold and parse the data from the form.
-const postings = [];
 
 //Get the login page
 app.get('/login', (req, res) => {
@@ -147,7 +143,7 @@ app.post('/confirm', async(req, res) => {
 
   } catch (err) {
     console.error('Error is saving the posting:', err);
-    res.status(500).send(`Sorry, there was an error in the procesisng of the post: ${err.message}`);
+    res.status(500).send(`Sorry, there was an error in the processing of the post: ${err.message}`);
   }
 });
 
