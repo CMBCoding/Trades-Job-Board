@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<%-include('partials/head.ejs') %>
+<body id="job-body">
+<%-include('partials/header.ejs') %>
+    <main>
+        <!-- Data Table containing job/intern information. -->
+        <table id="admin-table" class="display">
+            <thead>
+                <tr>
+                    <!-- Apply now is no longer sortable by clicking the table header of it. -->
+                    <th data-orderable="false">Apply Now</th>    
+                    <th>Job Title</th>
+                    <th>Trade Area</th>
+                    <th>Company Name</th>
+                    <th>Location</th>
+                    <th>Position Type</th>
+                    <th>Position Status</th>
+                    <th>Date Posted</th>
+                    <th>Apply By</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% admin_postings.forEach(post => { %> 
+                    <tr>
+                        <td><a href="<%= post.JobUrl %>" target="_blank">Apply</a></td>
+                        <td><%= post.JobTitle %></td>
+                        <td><%= post.TradeArea %></td>
+                        <td><%= post.CompanyName %></td>
+                        <td><%= post.Location %></td>
+                        <td><%= post.PositionType %></td>
+                        <td><%= post.PositionStatus %></td>
+                        <td><%= post.PostDate.toLocaleDateString()  %></td>
+                        <td><%= post.EndDate.toLocaleDateString() %></td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </main>
+<%-include('partials/footer.ejs') %>
+</body>
+
+</html>

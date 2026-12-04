@@ -98,9 +98,21 @@ app.get('/', async(req, res) => {
   try {
     //Pull the postings from the database. Do not pull ones that have a EndDate less than or equal to today's date.
     const [postings] = await pool.query(`SELECT * FROM postings WHERE EndDate >= CURRENT_DATE() ORDER BY PostDate DESC;`);
-    console.log(postings);
     //Render the pulled postings onto the jobs board. Also send title for the page.
     res.render('jobs', {postings, title: 'Trades Internships & Jobs Board - Green River College'});
+  } catch (err) {
+    console.error('Database error:', err);
+    res.status(500).send(`Database error: ${err.message}`);
+  }
+});
+// Creates a route to the admin page
+app.get('/admin', requireLogin, async(req, res) => {
+  try {
+    //Pull the postings from the database. 
+    // Query wont work without WHERE clause. Feeling similar to the load bearing coconut.png for TF2's codebase.
+    const [admin_postings] = await pool.query(`SELECT * FROM postings WHERE EndDate IS NOT NULL;`);
+    //Render the pulled postings onto admin table.
+    res.render('admin', {admin_postings});
   } catch (err) {
     console.error('Database error:', err);
     res.status(500).send(`Database error: ${err.message}`);
@@ -139,8 +151,6 @@ app.post('/confirm', async(req, res) => {
 
     //Add an id to each post
     post.id = result.insertId;
-    console.log(`Post added with the ID of ${post.id}`);
-
     res.render('confirm', {error: null, post, title: 'Confirmation  - Trades Internships & Jobs Board - Green River College'})
 
   } catch (err) {
