@@ -42,6 +42,8 @@ app.use(session({
 // function middleware that checks if user is logged in.
 function requireLogin(req, res, next) {
     if (req.session.loggedIn) {
+      //Tell the browser not to cache the route to anything that requires a login (i.e. this function as a parameter)
+      res.set('Cache-Control', 'no-store'); 
       next();
     } else {
       res.redirect('/login');
@@ -72,7 +74,7 @@ app.post('/login', (req, res) => {
             res.redirect('/add-post');
         } else {
             res.render('login', 
-                {error: 'Invalid username or password'});
+                {error: 'Invalid username or password', admin: null, title: 'Admin Login - Trades Internships & Jobs Board - Green River College'});
         }
 });
 

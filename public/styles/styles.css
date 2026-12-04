@@ -8,6 +8,8 @@
     --green: #008000;
     --light-green: #a0d4a0;
     --forestgreen: #228b22;
+    --hover-green: #135e11;
+  --transition-color:background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 /* Main and Form */
@@ -172,16 +174,23 @@ span.dtr-title {
 }
 
 /* Error spans */
-.error-msg, .login-error {
+.error-msg {
     display: none;
+}
+
+.error-msg, .login-error {
     color: #8b0000;
     font-weight: 600;
-    font-style: italic;
-    margin: 0.5rem 0;
-    border: none;
+    font-style: italic;    
     width: 100%;
     border-radius: 0.375rem;
-    padding: 0.5rem 0 0.5rem 0;
+    padding: 0.5rem 0 0.5rem 0;  
+    border: none;
+    margin: 0.5rem 0;
+}
+
+.login-error {
+    margin: 0.5rem 0.75rem;
 }
 
 #positionTypeField #error-msg-type {
@@ -193,7 +202,6 @@ span.dtr-title {
     margin-left: 0.55rem;
     width: 95%;
 }
-
 
 /* Styling for job page */
 #job-body {
@@ -263,17 +271,15 @@ span.dtr-title {
         text-align: center;
         margin: 0.5rem;
         color: var(--forestgreen);
+        transition: var(--transition-color);
     }
 
     a:hover {
         background: rgb(209, 207, 207);
     }
-    
-    /* #add-post-link, #logout-link {
-        display: none;
-    } */
 }
 
+/* Data Table Styles */
 #main-content {
     margin: 1rem auto;
     width: 99%;
@@ -294,6 +300,7 @@ span.dtr-title {
 #job-table .table-row:hover {
     background-color: #e8e7e7;
 }
+
 /* Specifies so styling for .datatable-btn actually applies */
 #job-table_wrapper .datatable-btn {
     background-color: var(--forestgreen);
@@ -306,6 +313,7 @@ span.dtr-title {
     text-align: center;
     margin: 0.5rem;
     color: #ffffff;
+    transition: var(--transition-color);
 }
 
 #job-table_wrapper .datatable-btn:hover {
@@ -321,19 +329,27 @@ thead {
     color: white;
 }
 
+.table-header .column-header:hover{
+    transition: var(--transition-color);
+}
+
+.table-header .column-header:hover{
+    background-color: var(--hover-green);
+}
+
 table {
     border-collapse:separate;
     border:solid black 1px;
     border-radius:6px;
 }
 
+th {
+    border-top: none;
+}
+
 td, th {
     border-left:solid black 1px;
     border-top:solid black 1px;
-}
-
-th {
-    border-top: none;
 }
 
 td:first-child, th:first-child {
@@ -366,12 +382,12 @@ td:first-child, th:first-child {
   cursor: pointer;
   
   /* Smooth interaction transition */
-  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: var(--transition-color);
 }
  
 /* Hover state */
 .btn-link:hover {
-  background-color: #135e11;
+  background-color: var(--hover-green);
   color: #ffffff;
   text-decoration: none;
 }
