@@ -1,7 +1,8 @@
+// grabs ejs data from admin/jobs page.
 const dataElement = document.getElementById('tradeData');
-console.log(dataElement);
+// Converts ejs data to text.
 const tradeAreas = JSON.parse(dataElement.textContent);
-console.log(tradeAreas);
+//Creates new instance of a datatable.
 const jobTable = new DataTable('#job-table', {
 
     language: {
@@ -31,12 +32,14 @@ const jobTable = new DataTable('#job-table', {
     // Table does not change the order that the data is sent in.
     order: [],
     // The layout for the filter and excel button.
+    // Further info at this website https://datatables.net/examples/core/layout/positioning.html.
     layout: {
         topStart: 'buttons',
         bottom2Start: 'pageLength'
 
     },
-    // Filter buttons      
+    // Filter buttons
+    // Further info at this website https://datatables.net/examples/buttons/.  
     buttons: [
             {
                 extend: 'collection',
@@ -84,6 +87,7 @@ const jobTable = new DataTable('#job-table', {
         ]
 });
 
+//Creates new instance of a datatable.
 const adminTable = new DataTable('#admin-table', {
 
     language: {
@@ -113,12 +117,14 @@ const adminTable = new DataTable('#admin-table', {
     ],
     // Table does not change the order that the data is sent in.
     order: [],
-        // The layout for the filter and excel button.
+    // The layout for the filter and excel button.
+    // Further info at this website https://datatables.net/examples/core/layout/positioning.html.
     layout: {
         topStart: 'buttons',
         bottom2Start: 'pageLength'
     },
     // Filter buttons
+    // Further info at this website https://datatables.net/examples/buttons/.
     buttons: [
         {
             extend: 'collection',

@@ -35,10 +35,14 @@
                         <label for="tradeArea">Trade Area:</label>
                         <span class="error-msg" id="error-msg-trade">Please select a trade category.</span>
                         <select name="tradeArea" id="tradeArea">
-                            <option value="none">-- Select a Trade --</option>
-                            <% trades.forEach(trade => { %>
-                                <option value="<%= trade.TradeName %>"><%= trade.TradeName %></option>
-                            <% }); %>
+                            <% if (trades.length === 0) { %>
+                                <option value="none">No Trades available.</option>
+                            <% } else { %>
+                                <option value="none">-- Select a Trade --</option>
+                                <% trades.forEach(trade => { %>
+                                    <option value="<%= trade.TradeName %>"><%= trade.TradeName %></option>
+                                <% }); %>
+                            <% } %>
                         </select>
                     </div>
                     
