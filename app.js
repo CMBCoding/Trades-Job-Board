@@ -71,7 +71,7 @@ app.post('/login', (req, res) => {
     if(username === process.env.ADMIN_USER &&
         password === process.env.ADMIN_PASSWORD) {
             req.session.loggedIn = true;
-            res.redirect('/add-post');
+            res.redirect('/');
         } else {
             res.render('login', 
                 {error: 'Invalid username or password', admin: null, title: 'Admin Login - Trades Internships & Jobs Board - Green River College'});
@@ -124,8 +124,11 @@ app.get('/admin', requireLogin, async(req, res) => {
     //Pull the postings from the database. 
     // Query wont work without WHERE clause. Feeling similar to the load bearing coconut.png for TF2's codebase.
     const [admin_postings] = await pool.query(`SELECT * FROM postings WHERE EndDate IS NOT NULL ORDER BY PostDate DESC;`);
+    // Pull data from trades table.
+    const [trades] = await pool.query(`SELECT * FROM trades`);
+
     //Render the pulled postings onto admin table.
-    res.render('admin', {admin_postings});
+    res.render('admin', {admin_postings, trades});
   } catch (err) {
     console.error('Database error:', err);
     res.status(500).send(`Database error: ${err.message}`);
