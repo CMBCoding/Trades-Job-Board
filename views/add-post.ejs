@@ -36,11 +36,9 @@
                         <span class="error-msg" id="error-msg-trade">Please select a trade category.</span>
                         <select name="tradeArea" id="tradeArea">
                             <option value="none">-- Select a Trade --</option>
-                            <option value="Automotive">Automotive</option>
-                            <option value="Carpentry">Carpentry</option>
-                            <option value="Manufacturing">Manufacturing</option>
-                            <option value="Mechatronics">Mechatronics</option>
-                            <option value="Welding">Welding</option>
+                            <% trades.forEach(trade => { %>
+                                <option value="<%= trade.TradeName %>"><%= trade.TradeName %></option>
+                            <% }); %>
                         </select>
                     </div>
                     

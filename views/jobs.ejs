@@ -41,6 +41,11 @@
                 <% }); %>
             </tbody>
         </table>
+
+        <script id="tradeData" type="application/json">
+            <%- JSON.stringify(trades)
+                .replace(/</g, '\\u003c') %>
+        </script>
     </main>
 <%-include('partials/footer.ejs') %>
 </body>

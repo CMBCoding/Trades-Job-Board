@@ -86,8 +86,16 @@ app.get('/logout', (req, res) => {
 });
 
 // Creates route to add-post page.
-app.get('/add-post', requireLogin, (req, res) => {
-    res.render('add-post', {title: 'Add Jobs - Trades Internships & Jobs Board - Green River College'});
+app.get('/add-post', requireLogin, async(req, res) => {
+    try {
+      // query a set of data from the trades database table.
+      const [trades] = await pool.query('SELECT * FROM trades');
+
+      res.render('add-post', {trades, title: 'Add Jobs - Trades Internships & Jobs Board - Green River College'});
+    } catch (err) {
+        console.error('Database error:', err);
+        res.status(500).send(`Database error: ${err.message}`);
+      }   
 });
 
 // Creates a route to confirm page. Will redirect to login if not login.
@@ -99,9 +107,12 @@ app.get('/confirm', (req, res) => {
 app.get('/', async(req, res) => {
   try {
     //Pull the postings from the database. Do not pull ones that have a EndDate less than or equal to today's date.
-    const [postings] = await pool.query(`SELECT * FROM postings WHERE EndDate >= CURRENT_DATE() ORDER BY PostDate DESC;`);
+    const [postings] = await pool.query(`SELECT * FROM postings WHERE EndDate >= CURRENT_DATE() ORDER BY PostDate DESC`);
+
+    const [trades] = await pool.query(`SELECT * FROM trades`);
+
     //Render the pulled postings onto the jobs board. Also send title for the page.
-    res.render('jobs', {postings, title: 'Trades Internships & Jobs Board - Green River College'});
+    res.render('jobs', {postings, trades, title: 'Trades Internships & Jobs Board - Green River College'});
   } catch (err) {
     console.error('Database error:', err);
     res.status(500).send(`Database error: ${err.message}`);
@@ -112,7 +123,7 @@ app.get('/admin', requireLogin, async(req, res) => {
   try {
     //Pull the postings from the database. 
     // Query wont work without WHERE clause. Feeling similar to the load bearing coconut.png for TF2's codebase.
-    const [admin_postings] = await pool.query(`SELECT * FROM postings WHERE EndDate IS NOT NULL;`);
+    const [admin_postings] = await pool.query(`SELECT * FROM postings WHERE EndDate IS NOT NULL ORDER BY PostDate DESC;`);
     //Render the pulled postings onto admin table.
     res.render('admin', {admin_postings});
   } catch (err) {
