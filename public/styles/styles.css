@@ -287,18 +287,29 @@ span.dtr-title {
     flex: 1;
 }
 
-#job-table > tbody > tr.child > td > ul {
+#job-table > tbody > tr.child > td > ul,
+#admin-table > tbody > tr.child > td > ul
+{
     display: flex;
     flex-direction: column;
 }
 
-#job-table > tbody > tr.child > td > ul > li {
+#job-table > tbody > tr.child > td > ul > li, 
+#admin-table > tbody > tr.child > td > ul > li
+{
     margin: 0.5rem;
     list-style-type: none;
 }
 
-#job-table .table-row:hover {
+#job-table .table-row:hover,
+#admin-table .table-row:hover
+{
     background-color: #e8e7e7;
+}
+
+#admin-table_wrapper > div.dt-layout-row.dt-layout-table {
+    width: 95%;
+    margin: .75em auto;
 }
 
 /* Specifies so styling for .datatable-btn actually applies */
