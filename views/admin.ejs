@@ -23,7 +23,7 @@
             <tbody>
                 <% admin_postings.forEach(post => { %> 
                     <tr>
-                        <td><a href="<%= post.JobUrl %>" target="_blank">Apply</a></td>
+                        <td><a href="<%= post.JobUrl %>" target="_blank" class="btn-link">Apply</a></td>
                         <td><%= post.JobTitle %></td>
                         <td><%= post.TradeArea %></td>
                         <td><%= post.CompanyName %></td>

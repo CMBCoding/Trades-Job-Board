@@ -44,7 +44,7 @@ const jobTable = new DataTable('#job-table', {
             {
                 extend: 'collection',
                 text: 'Filter by Trade Area',
-
+                className: 'datatable-btn',
                 buttons: [
                     {
                         text: 'All Trades',
@@ -69,6 +69,8 @@ const jobTable = new DataTable('#job-table', {
             // Excel button
             {
                 extend: 'excelHtml5',
+                text: 'Export as Excel Sheet',
+                className: 'datatable-btn',
                 exportOptions: {
                     stripHtml: false,
                     format: {
@@ -129,7 +131,7 @@ const adminTable = new DataTable('#admin-table', {
         {
             extend: 'collection',
             text: 'Filter by Trade Area',
-
+            className: 'datatable-btn',
             buttons: [
                 {
                     text: 'All Trades',
@@ -153,6 +155,8 @@ const adminTable = new DataTable('#admin-table', {
         },
         {
             extend: 'excelHtml5',
+            text: 'Export as Excel Sheet',
+            className: 'datatable-btn',
             exportOptions: {
                 stripHtml: false,
                 format: {

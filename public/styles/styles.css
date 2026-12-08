@@ -313,21 +313,24 @@ span.dtr-title {
 }
 
 /* Specifies so styling for .datatable-btn actually applies */
-#job-table_wrapper .datatable-btn {
+#job-table_wrapper .datatable-btn,
+#admin-table_wrapper .datatable-btn
+{
     background-color: var(--forestgreen);
     border: none;
     border-radius: 0.2rem;
     font-family: Arial, Helvetica, sans-serif;
     font-weight: 600;
     padding: 0.75rem;
-    width: 6.875rem;
+    width: 12rem;
     text-align: center;
     margin: 0.5rem;
     color: #ffffff;
     transition: var(--transition-color);
 }
 
-#job-table_wrapper .datatable-btn:hover {
+#job-table_wrapper .datatable-btn:hover,
+#admin-table_wrapper .datatable-btn:hover {
   background-color: #135e11;
   color: #ffffff;
   text-decoration: none;
@@ -534,6 +537,24 @@ td:first-child, th:first-child {
 
     .error-msg, #error-msg-date, #error-msg-status  {
         width: 23.5rem;
+    }
+
+    /* Style overrides for the admin page datatable pulled from dev tools */
+    div.dt-container div.dt-layout-row:not(.dt-layout-table) {
+        display: block;
+    }
+    div.dt-container div.dt-layout-row:not(.dt-layout-table) div.dt-layout-cell.dt-layout-end {
+        margin-left: 0;
+    }
+    div.dt-container div.dt-layout-row:not(.dt-layout-table) div.dt-layout-cell.dt-layout-start {
+        margin-right: 0;
+    }
+    div.dt-container div.dt-layout-row:not(.dt-layout-table) div.dt-layout-cell>* {
+        margin: .5em 0;
+    }
+        div.dt-container div.dt-layout-row:not(.dt-layout-table) div.dt-layout-cell {
+        display: block;
+        text-align: center;
     }
 
 }
