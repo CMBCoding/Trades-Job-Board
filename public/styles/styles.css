@@ -540,9 +540,9 @@ td:first-child, th:first-child {
     }
 
     /* Style overrides for the admin page datatable pulled from dev tools */
-    div.dt-container div.dt-layout-row:not(.dt-layout-table) {
+    /* div.dt-container div.dt-layout-row:not(.dt-layout-table) {
         display: block;
-    }
+    } */
     div.dt-container div.dt-layout-row:not(.dt-layout-table) div.dt-layout-cell.dt-layout-end {
         margin-left: 0;
     }
