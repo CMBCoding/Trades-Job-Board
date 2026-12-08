@@ -203,7 +203,7 @@ span.dtr-title {
     width: 95%;
 }
 
-/* Styling for job page */
+/* Styling for job/admin page */
 #job-body {
     height: 100%;
     margin: 0;
@@ -229,7 +229,7 @@ span.dtr-title {
     text-shadow: 3px 3px 0 var(--green), 6px 6px 0 var(--forestgreen);
 }
 
-#jobs-intro {
+#jobs-intro, #admin-intro {
     border-left: 2px solid var(--forestgreen);
     border-top: 2px solid var(--forestgreen);;
     margin: 2rem 0;
@@ -240,12 +240,16 @@ span.dtr-title {
     margin: auto;
 }
 
-#jobs-intro > p {
+#admin-intro #page-heading {
+    text-align: center;
+}
+
+#jobs-intro > p,
+#admin-intro > p {
     font-weight: 600;
     font-size: 1.15rem;
     text-align: center;
 }
-
 
 #job-header > #nav-group {
     background-color: var(--forestgreen);
@@ -281,6 +285,7 @@ span.dtr-title {
 
 /* Data Table Styles */
 #main-content {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 1rem auto;
     width: 99%;
     padding: 0.5rem;
@@ -305,11 +310,6 @@ span.dtr-title {
 #admin-table .table-row:hover
 {
     background-color: #e8e7e7;
-}
-
-#admin-table_wrapper > div.dt-layout-row.dt-layout-table {
-    width: 95%;
-    margin: .75em auto;
 }
 
 /* Specifies so styling for .datatable-btn actually applies */
@@ -511,11 +511,17 @@ td:first-child, th:first-child {
         width: 19.063rem;
     }
 
-    .footer-list {
-            flex-direction: row;
-            flex-wrap: nowrap;
-            width: 100%;
+    #job-header > #nav-group {
+        a {
+            width: 8rem;
         }
+    }
+
+    .footer-list {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        width: 100%;
+    }
 }
 
 @media screen and (min-width: 1000px) {
@@ -537,24 +543,6 @@ td:first-child, th:first-child {
 
     .error-msg, #error-msg-date, #error-msg-status  {
         width: 23.5rem;
-    }
-
-    /* Style overrides for the admin page datatable pulled from dev tools */
-    div.dt-container div.dt-layout-row:not(.dt-layout-table) {
-        display: block;
-    }
-    div.dt-container div.dt-layout-row:not(.dt-layout-table) div.dt-layout-cell.dt-layout-end {
-        margin-left: 0;
-    }
-    div.dt-container div.dt-layout-row:not(.dt-layout-table) div.dt-layout-cell.dt-layout-start {
-        margin-right: 0;
-    }
-    div.dt-container div.dt-layout-row:not(.dt-layout-table) div.dt-layout-cell>* {
-        margin: .5em 0;
-    }
-        div.dt-container div.dt-layout-row:not(.dt-layout-table) div.dt-layout-cell {
-        display: block;
-        text-align: center;
     }
 
 }
