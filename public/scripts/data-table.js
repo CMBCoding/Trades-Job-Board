@@ -55,7 +55,6 @@ const jobTable = new DataTable('#job-table', {
                     // loops through trades object and extracts the name of the trade.
                     ...tradeAreas.map(function (trades) {
                         const area = trades.TradeName;
-                        console.log(area);
                         // Creates a new filter button based of the extracted trade.
                         return {
                             text: area,
@@ -140,7 +139,6 @@ const adminTable = new DataTable('#admin-table', {
                 // loops through trades object and extracts the name of the trade.
                 ...tradeAreas.map(function (trades) {
                     const area = trades.TradeName;
-                    console.log(area);
                     // Creates a new filter button based of the extracted trade.
                     return {
                         text: area,

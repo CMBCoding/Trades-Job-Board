@@ -9,8 +9,8 @@ document.getElementById("job-post-form").onsubmit = () => {
 
     //Set regex pattern for URL validation
     //regex tested with 4 different urls using https://regexr.com
-    /* Pattern explaination:
-        https?:\/\/(www\.)? - Matches htttp or https and or www.
+    /* Pattern explanation:
+        https?:\/\/(www\.)? - Matches http or https and or www.
         [-a-zA-Z0-9@:%._\+~#=] - Matches upper and lowercase letters, numbers, and special characters.
         {1,256} - States that the prior pattern has to be between 1 and 256 characters in length
         \.[a-zA-Z0-9()]{1,6}\b - Matches a domain (.com, .edu, etc.) between 1 and 6 characters
