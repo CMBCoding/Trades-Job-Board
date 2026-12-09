@@ -48,7 +48,7 @@ document.getElementById("job-post-form").onsubmit = () => {
     }
 
     //Validate location field 
-    if(jobLocation === "" && (!locationRegex.test(jobLocation))) {
+    if(jobLocation === "" || (!locationRegex.test(jobLocation))) {
         isValid = false;
         document.getElementById("error-msg-location").style.display = "block";
     }
