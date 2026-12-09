@@ -99,7 +99,7 @@ app.get('/add-post', requireLogin, async(req, res) => {
 });
 
 // Creates a route to confirm page. Will redirect to login if not login.
-app.get('/confirm', (req, res) => {
+app.get('/confirm', requireLogin, (req, res) => {
     res.render('login', {error: null, title: 'Admin Login - Trades Internships & Jobs Board - Green River College'});
 });
 
@@ -122,7 +122,7 @@ app.get('/', async(req, res) => {
 app.get('/admin', requireLogin, async(req, res) => {
   try {
     //Pull the postings from the database. 
-    // Query wont work without WHERE clause. Feeling similar to the load bearing coconut.png for TF2's codebase.
+    // Make sure not to post items that are null.
     const [admin_postings] = await pool.query(`SELECT * FROM postings WHERE EndDate IS NOT NULL ORDER BY PostDate DESC;`);
     // Pull data from trades table.
     const [trades] = await pool.query(`SELECT * FROM trades`);
@@ -140,8 +140,6 @@ app.post('/confirm', async(req, res) => {
 
   try {
     //Generate a JSON object to store the order data
-    console.log(req.body);
-
     const post = req.body;
     post.timestamp = new Date();
 

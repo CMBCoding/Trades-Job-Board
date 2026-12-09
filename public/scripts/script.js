@@ -77,7 +77,7 @@ document.getElementById("job-post-form").onsubmit = () => {
     }
 
     //Validate the job link URL 
-    if (jobLink === "" && (!urlRegex.test(jobLink))) {
+    if (jobLink === "" || (!urlRegex.test(jobLink))) {
         isValid = false; //Invalidate the input
         document.getElementById("error-msg-url").style.display = "block";
     }
